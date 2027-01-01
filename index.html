@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小陈同学 · 陈同学的英语本</title>
+<meta name="description" content="小陈同学的个人网站，收纳「陈同学的英语本」已发布的读后续写、应用文心得、每日高级句、词根记词与改错复盘。高级，但准确。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="hero">
+  <nav class="nav">
+    <span class="brand">小陈同学</span>
+    <span class="nav-links">
+      <a href="#posts">已发布</a><a href="#videos">视频</a><a href="#resources">资料</a><a href="#upcoming">即将发布</a>
+    </span>
+  </nav>
+  <div class="hero-inner">
+    <p class="eyebrow">陈同学的英语本</p>
+    <h1>高级，但准确。</h1>
+    <p class="lede">我是小陈同学，这里收纳我发布的所有内容：读后续写和应用文的心得、每日高级句、词根记词、改错复盘。作文写高级不难，难的是高级还不出错——高级词不堆砌，准确才是天花板。</p>
+    <div class="stats">
+      <div><strong>16</strong><span>篇已发布</span></div>
+      <div><strong>6</strong><span>个栏目</span></div>
+      <div><strong>5</strong><span>条视频</span></div>
+    </div>
+    <p class="hero-actions">
+      <a class="btn primary" href="#posts">看已发布内容</a>
+      <a class="btn" href="https://www.xiaohongshu.com/user/profile/692b205d00000000370014fe" target="_blank" rel="noopener">小红书主页</a>
+    </p>
+  </div>
+</header>
+
+<main>
+<section id="posts" class="section">
+  <h2>已发布</h2>
+  <p class="section-note">全部 16 篇，按栏目筛选或搜索标题；点卡片去小红书看原文。</p>
+  <div class="toolbar">
+    <div class="filters" id="filters" role="tablist"></div>
+    <input id="search" type="search" placeholder="搜索标题，如：倒装 / 词根 / formidable" aria-label="搜索已发布内容">
+  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="postGrid"></div>
+  <p class="empty" id="empty" hidden>没有找到匹配的内容，换个关键词试试。</p>
+</section>
+
+<section id="videos" class="section alt">
+  <h2>视频</h2>
+  <p class="section-note">介绍视频和句子视频，站内直接播放。</p>
+  <div class="video-grid" id="videoGrid"></div>
+</section>
+
+<section id="resources" class="section">
+  <h2>资料</h2>
+  <div class="resource-card">
+    <div>
+      <h3>读后续写精选100句 · 免费版</h3>
+      <p>11 页 100 句，情感、动作、比喻、无灵主语各 25 句，英文加中文翻译，高级词标红。个人英语作文心得，免费下载。</p>
+    </div>
+    <a class="btn primary" href="files/100-sentences.pdf" download>下载 PDF</a>
+  </div>
+</section>
+
+<section id="upcoming" class="section alt">
+  <h2>即将发布</h2>
+  <p class="section-note">已排进定时队列的内容，每天 12:30 和 19:30 更新。</p>
+  <ol class="upcoming-list" id="upcomingList"></ol>
+</section>
+</main>
+
+<footer>
+  <p>小陈同学 · 陈同学的英语本</p>
+  <p>高级，但准确。想把作文写稳又写亮的，留下来一起练。</p>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

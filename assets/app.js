@@ -22,8 +22,7 @@ const VIDEOS = [
   {title:"介绍小陈同学", desc:"80 秒竖屏 · 中文旁白 · 四语字幕（中英韩泰）", src:"assets/videos/intro.mp4", poster:"assets/posters/intro.jpg"},
   {title:"Hope is a stubborn flame…", desc:"8 秒句子视频 · 希望是倔强的火焰", src:"assets/videos/hope.mp4", poster:"assets/posters/hope.jpg"},
   {title:"Grief is a tide…", desc:"8 秒句子视频 · 悲伤是潮汐", src:"assets/videos/grief.mp4", poster:"assets/posters/grief.jpg"},
-  {title:"Memory is a fading photograph…", desc:"8 秒句子视频 · 记忆是褪色的照片", src:"assets/videos/memory.mp4", poster:"assets/posters/memory.jpg"},
-  {title:"搞钱雷达介绍", desc:"28 秒 · 每天自动扫描搞钱机会的雷达", src:"assets/videos/radar.mp4", poster:"assets/posters/radar.jpg"}
+  {title:"Memory is a fading photograph…", desc:"8 秒句子视频 · 记忆是褪色的照片", src:"assets/videos/memory.mp4", poster:"assets/posters/memory.jpg"}
 ];
 const UPCOMING = [
   {when:"2027-01-01 12:30", title:"长难句三刀拆解法", cat:"题型方法"},

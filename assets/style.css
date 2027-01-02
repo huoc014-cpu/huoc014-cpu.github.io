@@ -51,3 +51,67 @@ h2{font-size:28px;margin-bottom:6px}
 footer{text-align:center;color:var(--muted);padding:40px 20px 52px;border-top:1px solid var(--line)}
 footer p:first-child{font-weight:700;color:var(--ink)}
 @media(max-width:560px){.stats{gap:24px}.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.video-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+
+/* ===== 动效层（Motion 弹簧 / NumberFlow 数字滚动 / Animate UI 反馈 / React Bits 浮现 的纯 CSS+JS 实现） ===== */
+:root{--ease-spring:cubic-bezier(.34,1.45,.64,1);--ease-out:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth}
+
+/* 首屏逐项浮现 */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero-inner>*{animation:rise .7s var(--ease-out) both}
+.hero-inner>*:nth-child(2){animation-delay:.08s}
+.hero-inner>*:nth-child(3){animation-delay:.16s}
+.hero-inner>*:nth-child(4){animation-delay:.24s}
+.hero-inner>*:nth-child(5){animation-delay:.32s}
+/* 标题逐字浮现（JS 拆字） */
+h1 .ch{display:inline-block;animation:rise .65s var(--ease-spring) both;animation-delay:calc(var(--i)*55ms)}
+
+/* 导航下划线生长 */
+.nav-links a{position:relative;padding-bottom:2px;transition:color .25s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease-out)}
+.nav-links a:hover::after{transform:scaleX(1)}
+
+/* 按钮反馈：悬停浮起、按下回弹 */
+.btn{transition:transform .3s var(--ease-spring),box-shadow .3s,background .25s,color .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(192,57,43,.22)}
+.btn:active{transform:translateY(0) scale(.96);transition-duration:.08s}
+
+/* 分类切换：弹簧过渡 + 按压反馈 */
+.filters button{transition:transform .3s var(--ease-spring),background .25s,color .25s,border-color .25s,box-shadow .3s}
+.filters button:hover{transform:translateY(-1px);border-color:var(--red);color:var(--red)}
+.filters button.active{box-shadow:0 6px 14px rgba(28,25,23,.18)}
+.filters button.active:hover{color:#fff}
+.filters button:active{transform:scale(.93);transition-duration:.08s}
+#search{transition:border-color .25s,box-shadow .25s}
+#search:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(192,57,43,.14)}
+
+/* 卡片：入场错峰浮现 + hover 浮起 + 图片微缩放 + 点击反馈 */
+@keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.card{animation:cardIn .5s var(--ease-out) both;animation-delay:calc(min(var(--i,0),11)*45ms);transition:transform .45s var(--ease-spring),box-shadow .45s}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 32px rgba(90,60,20,.17)}
+.card:active{transform:translateY(-2px) scale(.985);transition-duration:.1s}
+.card img{transition:transform .6s var(--ease-out)}
+.card:hover img{transform:scale(1.045)}
+.video-card,.resource-card{transition:transform .45s var(--ease-spring),box-shadow .45s}
+.video-card:hover,.resource-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(90,60,20,.15)}
+.upcoming-list li{transition:background .25s,padding-left .3s var(--ease-out)}
+.upcoming-list li:hover{background:rgba(255,253,248,.7);padding-left:10px}
+
+/* 区块滚动进入浮现（JS 加 .reveal，IntersectionObserver 触发 .in） */
+.reveal{opacity:0;transform:translateY(22px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);transition-delay:var(--d,0ms)}
+
+/* 计数变化轻跳 */
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+.count.pop{animation:pop .3s var(--ease-spring)}
+.count{display:inline-block}
+
+/* 触屏设备不做 hover 位移，避免粘滞 */
+@media(hover:none){.card:hover,.video-card:hover,.resource-card:hover,.btn:hover{transform:none;box-shadow:none}.card:hover img{transform:none}}
+
+/* 尊重减动效偏好 */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}

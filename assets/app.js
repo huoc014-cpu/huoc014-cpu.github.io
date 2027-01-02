@@ -65,8 +65,8 @@ function render() {
   const list = POSTS.filter(p =>
     (activeCat === "全部" || p.cat === activeCat) &&
     (!q || p.title.toLowerCase().includes(q) || p.cat.includes(q)));
-  gridEl.innerHTML = list.map(p => `
-    <a class="card" href="${p.url || PROFILE}" target="_blank" rel="noopener">
+  gridEl.innerHTML = list.map((p, i) => `
+    <a class="card" style="--i:${i}" href="${p.url || PROFILE}" target="_blank" rel="noopener">
       <img src="${p.cover}" alt="${p.title}封面" loading="lazy">
       <span class="card-body">
         <span class="tag">${p.cat}</span>
@@ -75,6 +75,7 @@ function render() {
       </span>
     </a>`).join("");
   countEl.textContent = `共 ${list.length} 篇`;
+  countEl.classList.remove("pop"); void countEl.offsetWidth; countEl.classList.add("pop");
   emptyEl.hidden = list.length > 0;
 }
 render();
@@ -87,3 +88,55 @@ document.getElementById("videoGrid").innerHTML = VIDEOS.map(v => `
 
 document.getElementById("upcomingList").innerHTML = UPCOMING.map(u => `
   <li><time>${u.when}</time><span>${u.title}</span><span class="cat">${u.cat}</span></li>`).join("");
+
+/* ===== 动效层：标题逐字浮现 / 数字滚动 / 区块进入浮现 ===== */
+(function () {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 标题逐字拆分（React Bits 式浮现），减动效时保持原样
+  const h1 = document.querySelector("h1");
+  if (h1 && !reduced) {
+    const text = h1.textContent;
+    h1.setAttribute("aria-label", text);
+    h1.innerHTML = [...text].map((c, i) =>
+      `<span class="ch" style="--i:${i}" aria-hidden="true">${c}</span>`).join("");
+  }
+
+  // 统计数字滚动（NumberFlow 式），进入视口触发一次
+  const counters = document.querySelectorAll("[data-count]");
+  const runCount = el => {
+    const target = +el.dataset.count;
+    if (reduced) { el.textContent = target; return; }
+    const dur = 900, t0 = performance.now();
+    const tick = now => {
+      const p = Math.min((now - t0) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 4)));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  // 区块浮现：JS 才加 .reveal，无 JS 时内容照常可见
+  const revealEls = document.querySelectorAll(".section h2, .section-note, .toolbar, .video-card, .resource-card, .upcoming-list li");
+  if (!reduced && "IntersectionObserver" in window) {
+    revealEls.forEach((el, i) => {
+      el.classList.add("reveal");
+      el.style.setProperty("--d", (i % 4) * 70 + "ms");
+    });
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    revealEls.forEach(el => io.observe(el));
+
+    const cio = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { runCount(e.target); cio.unobserve(e.target); }
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(el => cio.observe(el));
+  } else {
+    counters.forEach(runCount);
+  }
+})();
